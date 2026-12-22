@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Local demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --ink: #201a16;
+      --paper: #fff4de;
+      --accent: #fa4b14;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    header,
+    footer,
+    section,
+    aside {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header,
+    footer,
+    section {
+      padding: 22px;
+      border-bottom: 1px solid;
+    }
+    header {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    button {
+      border: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font: bold 14px Arial;
+      padding: 14px 20px;
+      border-radius: 40px;
+    }
+    #menu {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: 24px;
+    }
+    main {
+      overflow: hidden;
+      padding: 24px 20px;
+      position: relative;
+      height: 646px;
+    }
+    small {
+      font: 12px monospace;
+      letter-spacing: 1px;
+    }
+    h1 {
+      margin: 14px 0;
+      font: bold 80px/0.89 Arial;
+      letter-spacing: -6px;
+      position: relative;
+      pointer-events: none;
+    }
+    figure {
+      position: absolute;
+      top: 210px;
+      left: 24px;
+      height: 340px;
+      width: 340px;
+      margin: 0;
+      background: var(--accent);
+      border-radius: 50% 0 50% 50%;
+    }
+    figure:before,
+    figure:after {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      background: var(--ink);
+      border-radius: 50% 50% 0 50%;
+    }
+    figure:after {
+      inset: 32%;
+      background: var(--paper);
+      border-radius: 50%;
+    }
+    aside {
+      position: absolute;
+      bottom: 26px;
+      width: calc(100% - 40px);
+      font-size: 14px;
+    }
+    section {
+      border-top: 1px solid;
+      min-height: 130px;
+      font-size: 23px;
+      letter-spacing: -1px;
+      border-bottom: none;
+    }
+    section:nth-of-type(2) {
+      background: var(--accent);
+      color: var(--ink);
+      min-height: 300px;
+      font-size: 54px;
+    }
+    #cookie {
+      position: fixed;
+      z-index: 2;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: white;
+      color: #111;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 32px #0003;
+    }
+    #cookie button {
+      background: #191919;
+      color: white;
+      margin-right: 8px;
+    }
+    nav {
+      position: fixed;
+      z-index: 2;
+      inset: 73px 0 0;
+      background: var(--paper);
+      font-size: 36px;
+      letter-spacing: -1px;
+      padding: 24px;
+    }
+    nav > *,
+    summary {
+      padding: 18px 0;
+      border-bottom: 1px solid;
+    }
+    details {
+      padding-top: 0;
+    }
+    details p {
+      font-size: 23px;
+      margin-left: 30px;
+    }
+    .orbit {
+      --ink: #edffc0;
+      --paper: #181921;
+      --accent: #b8ff34;
+    }
+    .orbit figure {
+      border-radius: 50%;
+      background: repeating-radial-gradient(#1b2026 0 3px, #606865 4px 5px);
+      box-shadow: 0 0 50px #b8ff3433;
+    }
+    .orbit figure:before {
+      border-radius: 50%;
+      inset: 33%;
+      background: var(--accent);
+    }
+    .orbit figure:after {
+      inset: 48%;
+    }
+    .orbit aside button {
+      background: var(--accent);
+    }
+    .orbit section:nth-of-type(2) {
+      color: var(--paper);
+    }
+    .tide {
+      --ink: #073db6;
+      --paper: #e1ecfe;
+      --accent: #b5ceff;
+    }
+    .tide h1 {
+      font:
+        italic 89px/0.85 Georgia,
+        serif;
+      letter-spacing: -5px;
+    }
+    .tide figure {
+      background: repeating-radial-gradient(ellipse 58% 52% at center, #073db6 0 2px, transparent 3px 8px);
+      transform: rotate(-28deg) scale(1.7, 0.72);
+      border-radius: 45%;
+    }
+    .tide figure:before,
+    .tide figure:after {
+      display: none;
+    }
+    .loop {
+      --ink: #1c1028;
+      --paper: #f6aaff;
+      --accent: #e6fd57;
+    }
+    .loop h1 {
+      text-transform: uppercase;
+      font-size: 78px;
+      font-weight: 1000;
+    }
+    .loop figure,
+    .loop figure:before,
+    .loop figure:after {
+      border-radius: 50%;
+      background: none;
+      border: 32px solid var(--ink);
+      transform: rotate(-34deg) scaleY(0.56);
+    }
+    .loop figure:before,
+    .loop figure:after {
+      inset: -32px;
+      transform: translateY(-90px);
+      border-color: var(--accent);
+    }
+    .loop figure:after {
+      transform: translateY(90px);
+    }
+    .loop aside button {
+      background: var(--accent);
+      color: var(--ink);
+    }
+  </style>
+  <header><b id="brand"></b><button id="menu" aria-label="Menu">☰</button></header>
+  <main>
+    <small id="issue"></small>
+    <h1></h1>
+    <figure></figure>
+    <aside><button id="action"></button><span>01 &nbsp; / &nbsp; 04</span></aside>
+  </main>
+  <section><b id="next"></b>↗</section>
+  <section>Archive<br />2025–26 ↗</section>
+  <section>About us ↗</section>
+  <footer>Contact <span>↑</span></footer>
+  <nav hidden>
+    <details>
+      <summary>Explore</summary>
+      <p>New arrivals</p>
+      <p>All editions</p>
+    </details>
+    <div>Archive</div>
+    <div>About us</div>
+    <div>Contact</div>
+  </nav>
+  <div id="cookie">
+    <b>Cookie preferences</b>
+    <p>Choose how this demo uses cookies.</p>
+    <button id="decline">Only essentials</button><button>Allow all</button>
+  </div>
+  <script>
+    const edition = location.hash.slice(1) || 'forma'
+    const [name, issue, title, action, next] = {
+      forma: ['Forma®', 'DESIGN JOURNAL   /   N° 08', 'Shape Study', 'Read issue  ↗', 'Next issue'],
+      orbit: ['Orbit ◉ Radio', 'LIVE ON AIR   •   104.6 FM', 'Night Shift', '▶   Listen live', 'Up next'],
+      tide: ['Tide Press', 'ESSAYS   /   VOL. 03', 'Coastal Lines', 'Read essay  →', 'More stories'],
+      loop: ['Loop®', 'JUN 20—22   /   OPEN AIR', 'Loop Fest', 'Get tickets  ↗', 'Lineup'],
+    }[edition]
+    document.body.className = edition
+    document.title = name
+    for (const [id, value] of Object.entries({ brand: name, issue, action, next }))
+      document.getElementById(id).textContent = value
+    document.querySelector('h1').innerText = title.replace(' ', '\n')
+    document.querySelector('#menu').onclick = () => document.querySelector('nav').toggleAttribute('hidden')
+    document.querySelector('#cookie').onclick = () => (document.querySelector('#cookie').hidden = true)
+  </script>
+</html>

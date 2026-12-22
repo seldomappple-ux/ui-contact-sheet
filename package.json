@@ -1,0 +1,27 @@
+{
+  "name": "ui-contact-sheet",
+  "version": "1.0.0",
+  "description": "Capture mobile UI states, compare long screenshots side by side and share a self-contained HTML review. Includes an AI skill.",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs",
+    "capture": "node scripts/capture.mjs",
+    "build": "node scripts/build.mjs",
+    "share": "node scripts/share.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@panzoom/panzoom": "^4.6.2",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seldomappple-ux/ui-contact-sheet.git"
+  }
+}

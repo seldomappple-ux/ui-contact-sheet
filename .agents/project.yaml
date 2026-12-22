@@ -1,0 +1,16 @@
+schema_version: 1
+mode: lite
+id: 4aa7588f-73f8-4fe4-809b-299c689df67d
+name: UI Contact Sheet
+cluster: null
+lifecycle: active
+kinds:
+- node
+- cli
+- web
+- skill
+derived_from: null
+cover: null
+links:
+  chats: []
+  demo: null

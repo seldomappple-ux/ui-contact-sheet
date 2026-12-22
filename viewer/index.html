@@ -1,0 +1,1591 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    UI Contact Sheet
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --paper: #f5f5f7;
+      --ink: #1d1d1f;
+      --dim: #515154;
+      --muted: #727278;
+      --blue: #0a66e6;
+      --hover: #ebebee;
+      --shadow: 0 0 0 1px #0000000b, 0 2px 6px #00000005, 0 14px 32px #0000000a;
+      --pill: 0 0 0 1px #0000000a, 0 2px 8px #0000000a;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+      --gap: 16px;
+      --pad: 14px;
+      --radius: 22px;
+      --rail: clamp(200px, 16vw, 236px);
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        'SF Pro Text',
+        'PingFang SC',
+        'Hiragino Sans GB',
+        'Microsoft YaHei',
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      height: 100dvh;
+      overflow: hidden;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      flex: none;
+    }
+    button,
+    a {
+      border: 0;
+      cursor: pointer;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      font: inherit;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 7px 11px;
+      border-radius: 9px;
+      transition: transform 110ms var(--ease);
+    }
+    button:hover,
+    a:hover {
+      background: var(--hover);
+    }
+    button:active,
+    a:active {
+      transform: scale(0.97);
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+    button:disabled {
+      color: #bcbcc2;
+      cursor: default;
+      background: none;
+    }
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+    h2 {
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 15px 11px 6px;
+    }
+    small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    button,
+    .row,
+    header,
+    .brand,
+    .bar,
+    .head,
+    .tools,
+    .controls,
+    label,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .space {
+      flex: 1;
+    }
+    .layout {
+      max-width: 1860px;
+      margin: auto;
+      height: 100%;
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px clamp(24px, 3vw, 58px) 12px;
+    }
+    aside {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding-top: 1px;
+    }
+    .brand {
+      padding: 1px 10px 6px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      gap: 10px;
+    }
+    #monogram {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      font-size: 16px;
+      border-radius: 8px;
+      color: white;
+      background: var(--ink);
+      font-weight: 700;
+    }
+    #drawer,
+    #backdrop,
+    #dismiss {
+      display: none;
+    }
+    #choices,
+    #list,
+    #report,
+    .desc,
+    #rail,
+    nav {
+      scrollbar-width: thin;
+      scrollbar-color: #c7c7cd transparent;
+    }
+    #choices {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 3px 16px;
+      margin: 0 -3px;
+    }
+    aside button {
+      width: 100%;
+      font-size: 13.5px;
+      color: var(--dim);
+      text-align: left;
+      padding: 6px 11px;
+      min-height: 32px;
+      gap: 9px;
+      line-height: 1.35;
+    }
+    aside button small {
+      margin-left: auto;
+      font-size: 12px;
+    }
+    aside button:hover {
+      background: #0000000a;
+    }
+    #scopes button {
+      min-height: 36px;
+      border-radius: 11px;
+    }
+    #scopes button.on {
+      color: var(--ink);
+      background: white;
+      box-shadow: var(--pill);
+      font-weight: 600;
+    }
+    #scopes button.on small,
+    #cats .on small {
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .thumb {
+      width: 32px;
+      height: 22px;
+      object-fit: cover;
+      object-position: 50% 7%;
+      border-radius: 5px;
+      background: var(--hover);
+      flex: none;
+    }
+    span.thumb {
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      background: #0a66e610;
+    }
+    span.thumb svg {
+      width: 15px;
+    }
+    nav button:before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: transparent;
+      margin: 0 3px;
+    }
+    nav .on {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    nav .on:before {
+      background: var(--blue);
+    }
+    nav button:disabled small {
+      color: inherit;
+    }
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+    header {
+      gap: 16px;
+      flex: none;
+      margin-bottom: 17px;
+    }
+    #stats {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .controls {
+      position: relative;
+      isolation: isolate;
+      padding: 3px;
+      gap: 0;
+      border-radius: 11px;
+      background: #0000000c;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .controls:before {
+      content: '';
+      position: absolute;
+      inset: 3px auto 3px 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 8px;
+      background: white;
+      box-shadow: var(--pill);
+      transform: translateX(calc(var(--index, 0) * 100%));
+      transition: transform 0.25s var(--ease);
+      z-index: -1;
+    }
+    .controls button {
+      justify-content: center;
+      padding: 8px 13px;
+      font-size: 13px;
+      color: var(--dim);
+      background: none;
+      gap: 6px;
+    }
+    .controls button:hover {
+      color: var(--ink);
+    }
+    .controls button.on {
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .primary {
+      justify-content: center;
+      background: var(--blue);
+      color: white;
+      padding: 10px 17px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .primary:hover {
+      background: #0856c4;
+      color: white;
+    }
+    .primary:disabled {
+      background: #ebebee;
+    }
+    .bar {
+      gap: 14px;
+      flex: none;
+      min-height: 36px;
+      margin-bottom: 4px;
+    }
+    #currentCat {
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+    #status {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    label {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    input {
+      accent-color: var(--blue);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+    #sync {
+      appearance: none;
+      width: 31px;
+      height: 19px;
+      border-radius: 12px;
+      background: #bcbcc2;
+      padding: 2px;
+      cursor: pointer;
+    }
+    #sync:checked {
+      background: var(--blue);
+    }
+    #sync:before {
+      content: '';
+      display: block;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 1px 3px #0002;
+      transition: transform 0.2s var(--ease);
+    }
+    #sync:checked:before {
+      transform: translateX(12px);
+    }
+    .tools {
+      background: white;
+      padding: 3px;
+      box-shadow: var(--pill);
+      border-radius: 11px;
+      gap: 0;
+    }
+    .tools button,
+    .head button {
+      padding: 5px 7px;
+      justify-content: center;
+      border-radius: 8px;
+      color: var(--dim);
+      font-size: 12px;
+    }
+    .tools svg {
+      width: 15px;
+      height: 15px;
+    }
+    .tools button:disabled {
+      color: #bcbcc2;
+    }
+    #percent {
+      font-size: 12px;
+      min-width: 41px;
+      text-align: center;
+    }
+    main {
+      position: relative;
+      min-height: 0;
+      flex: 1;
+      isolation: isolate;
+      margin: 0 -14px;
+    }
+    #rail {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--gap);
+      height: 100%;
+      overflow: auto;
+      padding: 12px 14px 22px;
+      scrollbar-width: thin;
+    }
+    .col {
+      position: relative;
+      flex: none;
+      width: var(--size);
+      min-width: 0;
+      background: white;
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: var(--pad);
+    }
+    .pin {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      box-shadow:
+        0 0 0 1.5px var(--blue),
+        0 2px 8px #0a66e60c,
+        0 14px 32px #0000000a,
+        -20px 0 0 -2px var(--paper);
+    }
+    .head {
+      height: 26px;
+      margin: 0 0 11px;
+      gap: 8px;
+    }
+    .head b {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .head button {
+      margin-left: auto;
+      padding: 5px;
+      flex: none;
+    }
+    .head button svg {
+      width: 15px;
+      height: 15px;
+    }
+    .head small,
+    .tag {
+      font-size: 12px;
+      flex: none;
+    }
+    .tag {
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .viewport {
+      aspect-ratio: 390/844;
+      border-radius: 8px;
+      overflow: auto;
+      cursor: zoom-in;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+      background: var(--paper);
+      outline: 1px solid #0000000a;
+      outline-offset: -1px;
+    }
+    .viewport::-webkit-scrollbar {
+      display: none;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .desc {
+      font-size: 12.5px;
+      line-height: 19px;
+      color: var(--dim);
+      margin-top: 12px;
+      height: 57px;
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    .desc b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    #plane {
+      height: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      background: radial-gradient(#d4d4d9 0.8px, transparent 0.8px);
+      background-size: 18px 18px;
+    }
+    #world {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      width: max-content;
+      transform-origin: 0 0;
+    }
+    #world .col {
+      width: 280px;
+    }
+    #world img {
+      border-radius: 8px;
+    }
+    #world .head b {
+      font-size: 17px;
+    }
+    #report {
+      height: 100%;
+      overflow: auto;
+      padding: 12px 14px 22px;
+    }
+    table {
+      width: 100%;
+      text-align: left;
+      background: white;
+      border-spacing: 0;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    th,
+    td {
+      padding: 14px;
+      min-width: 140px;
+    }
+    th {
+      position: sticky;
+      top: -12px;
+      z-index: 2;
+      color: var(--dim);
+      font-size: 12.5px;
+      background: white;
+      border-bottom: 1px solid #0000000f;
+    }
+    th:first-child {
+      border-radius: 22px 0 0 0;
+    }
+    th:last-child {
+      border-radius: 0 22px 0 0;
+    }
+    td:first-child,
+    th:first-child {
+      width: 90px;
+      min-width: 90px;
+      padding-left: 22px;
+    }
+    td img {
+      width: 70px;
+      height: 96px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      cursor: zoom-in;
+    }
+    td:nth-child(2) {
+      width: 16%;
+    }
+    td:nth-child(3) {
+      width: 27%;
+    }
+    td:last-child {
+      width: 20%;
+      min-width: 162px;
+    }
+    td button {
+      display: inline-flex;
+      background: var(--paper);
+      font-size: 12px;
+      padding: 4px 8px;
+      margin: 2px;
+      color: var(--dim);
+      border-radius: 7px;
+    }
+    td button:hover {
+      color: var(--blue);
+    }
+    tbody tr:hover {
+      background: #00000004;
+    }
+    footer {
+      flex: none;
+      color: var(--muted);
+      font-size: 12px;
+      justify-content: space-between;
+      padding-top: 6px;
+    }
+    #hint {
+      white-space: nowrap;
+    }
+    #empty {
+      text-align: center;
+      padding: 58px 10px;
+      color: var(--dim);
+    }
+    dialog {
+      border: 0;
+      padding: 22px;
+      border-radius: 22px;
+      width: min(630px, 94vw);
+      max-height: 94dvh;
+      color: var(--ink);
+      box-shadow:
+        0 0 0 1px #0001,
+        0 20px 52px #0002;
+    }
+    dialog[open] {
+      animation: enter 0.22s var(--ease);
+    }
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+    }
+    dialog::backdrop {
+      background: #1d1d1f55;
+      backdrop-filter: blur(5px);
+    }
+    .close {
+      padding: 0 9px;
+      font-size: 22px;
+      color: var(--dim);
+    }
+    #list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-height: 55dvh;
+      overflow: auto;
+      gap: 4px;
+      margin: 12px 0 18px;
+    }
+    #list label {
+      padding: 9px;
+      overflow-wrap: anywhere;
+      border-radius: 8px;
+    }
+    #list label:hover {
+      background: var(--paper);
+    }
+    #list small {
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    #groups {
+      gap: 4px;
+      margin: 14px 0;
+    }
+    #groups button {
+      background: var(--paper);
+      font-size: 13px;
+    }
+    #groups button:hover {
+      background: var(--ink);
+      color: white;
+    }
+    #zoom {
+      width: min(94vw, 930px);
+      padding: 0;
+    }
+    #zoom .row {
+      padding: 14px 18px;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+    }
+    #photo {
+      overflow: auto;
+      height: 71dvh;
+      overscroll-behavior: contain;
+      background: var(--paper);
+    }
+    #photo img {
+      margin: auto;
+      cursor: zoom-in;
+    }
+    #note {
+      color: var(--dim);
+      font-size: 13px;
+    }
+    @media (min-width: 901px) and (max-width: 1150px) {
+      .layout {
+        --rail: 174px;
+        gap: 18px;
+        padding-inline: 22px;
+      }
+      header {
+        gap: 10px;
+      }
+      .controls button {
+        padding: 7px 10px;
+      }
+      .controls svg {
+        display: none;
+      }
+      #tip {
+        max-width: 65%;
+      }
+      h1 {
+        font-size: 21px;
+      }
+    }
+    @media (min-width: 901px) and (max-height: 840px) {
+      .layout {
+        padding-top: 16px;
+      }
+      aside button {
+        min-height: 28px;
+        padding-block: 4px;
+      }
+      #scopes button {
+        min-height: 32px;
+      }
+      header {
+        margin-bottom: 10px;
+      }
+      h3 {
+        margin-top: 10px;
+      }
+    }
+    @media (max-width: 900px) {
+      .layout {
+        display: block;
+        height: 100%;
+        padding: 16px 18px 10px;
+      }
+      .workspace {
+        height: 100%;
+      }
+      #drawer,
+      #dismiss {
+        display: flex;
+        padding: 8px;
+        color: var(--dim);
+        width: auto;
+      }
+      #dismiss {
+        margin-left: auto;
+      }
+      #drawer svg {
+        width: 20px;
+        height: 20px;
+      }
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: min(300px, 88vw);
+        padding: 16px 12px;
+        background: var(--paper);
+        z-index: 10;
+        transform: translateX(-105%);
+        visibility: hidden;
+      }
+      .showNav aside {
+        visibility: visible;
+        transform: translateX(0);
+        animation: drawer 0.22s var(--ease);
+      }
+      @keyframes drawer {
+        from {
+          transform: translateX(-100%);
+        }
+      }
+      .showNav #backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #1d1d1f55;
+        z-index: 9;
+      }
+      aside button {
+        min-height: 40px;
+      }
+      #scopes button {
+        min-height: 41px;
+      }
+      header {
+        gap: 9px;
+      }
+      h1 {
+        font-size: 19px;
+      }
+      #stats {
+        font-size: 11px;
+      }
+      .controls button {
+        padding: 7px 10px;
+      }
+      .controls svg,
+      #hint {
+        display: none;
+      }
+      .bar {
+        gap: 9px;
+      }
+      #tip {
+        display: block;
+      }
+    }
+    @media (max-width: 760px) {
+      :root {
+        --pad: 9px;
+        --gap: 10px;
+        --radius: 17px;
+      }
+      .pin {
+        position: relative;
+      }
+      .head {
+        margin-bottom: 7px;
+        gap: 5px;
+      }
+      .head b {
+        font-size: 13px;
+      }
+      .head button {
+        padding: 3px;
+      }
+      .head small,
+      .tag {
+        font-size: 11px;
+      }
+      header {
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .controls {
+        order: 2;
+        width: 100%;
+      }
+      .controls svg {
+        display: block;
+      }
+      .controls button {
+        font-size: 12px;
+        padding: 8px 2px;
+        gap: 4px;
+      }
+      .bar {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #status {
+        display: none;
+      }
+      #currentCat {
+        font-size: 14px;
+      }
+      #syncbox {
+        font-size: 12px;
+        gap: 4px;
+      }
+      .primary {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+      #openList svg {
+        display: none;
+      }
+      .layout {
+        padding: 12px 12px 9px;
+      }
+      main {
+        margin-inline: -10px;
+      }
+      #rail,
+      #report {
+        padding-inline: 10px;
+      }
+      .tools button {
+        padding: 6px 5px;
+      }
+      .tools svg {
+        width: 14px;
+        height: 14px;
+      }
+      #percent {
+        min-width: 32px;
+        font-size: 11px;
+      }
+      .desc {
+        font-size: 12px;
+        line-height: 18px;
+        height: 72px;
+        margin-top: 9px;
+      }
+      #list {
+        grid-template-columns: 1fr;
+      }
+      #photo {
+        height: 62dvh;
+      }
+      #zoom .row {
+        padding: 10px;
+      }
+      #zoom h2 {
+        font-size: 14px;
+      }
+      footer {
+        font-size: 11px;
+      }
+      #tip {
+        max-height: 34px;
+        overflow: auto;
+      }
+    }
+    @media (max-width: 410px) {
+      #stats {
+        font-size: 10px;
+      }
+      .controls button {
+        font-size: 12px;
+      }
+      #drawer {
+        padding: 4px;
+      }
+      #openList {
+        padding: 8px;
+      }
+      #syncbox {
+        font-size: 0;
+        gap: 0;
+      }
+      #syncbox:after {
+        content: '同步';
+        font-size: 12px;
+        margin-left: 4px;
+      }
+      #stats {
+        max-width: 190px;
+      }
+      #reset {
+        display: none;
+      }
+      .head small {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *:before {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <div class="layout">
+    <div id="backdrop"></div>
+    <aside id="sidebar" aria-label="评审导航">
+      <div class="brand">
+        <span id="monogram"></span><span id="brand"></span
+        ><button id="dismiss" aria-label="关闭导航">×</button>
+      </div>
+      <div id="choices">
+        <h3>站点范围</h3>
+        <div id="scopes"></div>
+        <nav id="cats" aria-label="页面分类"></nav>
+      </div>
+    </aside>
+    <section class="workspace">
+      <header>
+        <button id="drawer" aria-controls="sidebar" aria-expanded="false" aria-label="切换导航">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 5h18 M3 12h18 M3 19h18" />
+          </svg>
+        </button>
+        <div>
+          <h1 id="title"></h1>
+          <small id="stats"></small>
+        </div>
+        <div class="space"></div>
+        <div class="controls" id="modes">
+          <button data-mode="compare">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 4h7v16H3z M14 4h7v16h-7z" /></svg
+            >并排对比</button
+          ><button data-mode="canvas">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" /></svg
+            >无限画布</button
+          ><button data-mode="report">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 4h18v16H3z M3 9h18 M3 14h18 M9 9v11" /></svg
+            >评审表
+          </button>
+        </div>
+        <button id="openList" class="primary">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M3 6h8 M15 6h6 M3 17h3 M11 17h10 M15 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M10.5 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"
+            /></svg
+          >选择站点
+        </button>
+      </header>
+      <div class="bar">
+        <span id="currentCat"></span><span id="status"></span>
+        <div class="space"></div>
+        <label id="syncbox"><input type="checkbox" id="sync" checked />同步滚动</label>
+        <div class="tools" id="tools">
+          <button id="minus" aria-label="缩小">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+            </svg></button
+          ><span id="percent"></span>
+          <button id="plus" aria-label="放大">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14 M12 5v14" />
+            </svg></button
+          ><button id="reset">适配</button>
+        </div>
+        <div class="tools" id="pager">
+          <button id="prev" aria-label="前一组">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M15 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button id="next" aria-label="后一组">
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <main>
+        <div id="rail"></div>
+        <div id="plane" hidden><div id="world"></div></div>
+        <div id="report" hidden></div>
+        <div id="empty" hidden>所选站点没有这类截图，请更换分类或站点。</div>
+      </main>
+
+      <footer><span id="tip"></span><span id="hint"></span></footer>
+    </section>
+  </div>
+  <dialog id="choose">
+    <div class="row">
+      <h2>选择对比站点</h2>
+      <i class="space"></i><button class="close" aria-label="关闭">×</button>
+    </div>
+    <div id="groups" class="row" style="flex-wrap: wrap"></div>
+    <div id="list"></div>
+    <div class="row">
+      <small>分组选择会同时保留基准站</small><i class="space"></i
+      ><button id="apply" class="primary">应用</button>
+    </div>
+  </dialog>
+  <dialog id="zoom">
+    <div class="row">
+      <h2 id="caption"></h2>
+      <i class="space"></i><a target="_blank" rel="noreferrer" id="source">来源 ↗</a
+      ><button id="actual">原始像素</button><button class="close" aria-label="关闭">×</button>
+    </div>
+    <div id="photo"><img id="big" alt="" /></div>
+    <div class="row">
+      <div id="note" class="space"></div>
+      <button id="before">←</button><button id="after">→</button>
+    </div>
+  </dialog>
+  <script id="review-data" type="application/json">
+    /*DATA*/
+  </script>
+  <script>
+    /*LIB*/
+  </script>
+  <script>
+    const data = JSON.parse(document.getElementById('review-data').textContent),
+      sites = data.sites,
+      $ = (id) => document.getElementById(id),
+      all = (sel) => [...document.querySelectorAll(sel)]
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';')
+    const labels = [...new Set(sites.flatMap((s) => s.images.map((i) => i.label)))]
+    const cats = [
+      '总览',
+      ...new Set(
+        [
+          '首页',
+          '系列',
+          '列表',
+          '详情',
+          '购买区',
+          '菜单',
+          '二级菜单',
+          '搜索',
+          '筛选',
+          'Cookie',
+          '弹窗',
+          '案例',
+          '案例细节',
+          '特色',
+          '首访',
+          ...labels,
+        ].filter((l) => labels.includes(l)),
+      ),
+    ]
+    let selected = sites.slice(),
+      mode = 'compare',
+      cat = '总览',
+      items = [],
+      pz = null,
+      ratio = 1,
+      current = 0,
+      large = false
+    const brand = sites.find((s) => s.group === '基准')?.name || 'UI Contact Sheet'
+    $('brand').textContent = brand
+    $('monogram').textContent = Array.from(brand)[0]
+    document.title = data.title + ' · UI Contact Sheet'
+    $('title').textContent = data.title.startsWith(brand + ' · ')
+      ? data.title.slice(brand.length + 3)
+      : data.title
+    $('stats').textContent =
+      sites.length + ' 个站点　·　' + sites.reduce((n, s) => n + s.images.length, 0) + ' 张截图　·　390 × 844'
+    const asset = (key) => (typeof embedded === 'function' ? embedded(key) : key)
+    function menu(open) {
+      document.body.classList.toggle('showNav', open)
+      $('drawer').setAttribute('aria-expanded', String(open))
+      document.querySelector('.workspace').inert = open
+      if (open) $('dismiss').focus()
+    }
+    $('drawer').onclick = () => menu(true)
+    $('dismiss').onclick = $('backdrop').onclick = () => menu(false)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('showNav')) menu(false)
+    })
+    const scopes = ['全部站点', ...new Set(sites.map((s) => s.group).filter((s) => s !== '基准'))]
+    function scopeSites(name) {
+      return sites.filter((s) => name === '全部站点' || s.group === '基准' || s.group === name)
+    }
+    function sidebar(report) {
+      const active = scopes.find((name) => {
+        const subset = scopeSites(name)
+        return subset.length === selected.length && subset.every((s) => selected.includes(s))
+      })
+      $('scopes').innerHTML =
+        scopes
+          .map((name, i) => {
+            const subset = scopeSites(name),
+              sample = subset.find((s) => s.group === name)
+            const preview = sample
+              ? '<img class="thumb" alt="" src="' + asset(main(sample).file + '-sm.webp') + '">'
+              : '<span class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></span>'
+            return (
+              '<button data-n="' +
+              i +
+              '" class="' +
+              (active === name ? 'on' : '') +
+              '" aria-pressed="' +
+              (active === name) +
+              '">' +
+              preview +
+              esc(name) +
+              '<small>' +
+              subset.length +
+              '</small></button>'
+            )
+          })
+          .join('') +
+        (!active
+          ? '<button class="on" id="customSet">自选站点<small>' + selected.length + '</small></button>'
+          : '')
+      all('#scopes [data-n]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            selected = scopeSites(scopes[+b.dataset.n])
+            if (!selected.some((s) => s.group !== '基准' && match(s, cat).length)) cat = '总览'
+            menu(false)
+            render()
+          }),
+      )
+      if ($('customSet'))
+        $('customSet').onclick = () => {
+          menu(false)
+          $('openList').click()
+        }
+      $('cats').hidden = report
+      const sections = [
+        ['页面类型', ['总览', '首页', '系列', '列表', '详情']],
+        ['交互状态', ['菜单', '二级菜单', '搜索', '筛选', '购买区', '首访', 'Cookie', '弹窗']],
+        ['设计参考', ['特色', '案例', '案例细节']],
+        ['其他页面', ['品牌', '礼赠', '购物袋', '资讯']],
+      ]
+      const known = sections.flatMap((a) => a[1])
+      sections[2][1].push(...cats.filter((l) => !known.includes(l)))
+      $('cats').innerHTML = sections
+        .map(([title, ls]) => {
+          const rows = ls
+            .filter((l) => cats.includes(l))
+            .map((l) => {
+              const count = selected.filter((s) => match(s, l).length).length
+              return (
+                '<button ' +
+                (!count ? 'disabled' : '') +
+                ' aria-pressed="' +
+                (cat === l) +
+                '" class="' +
+                (cat === l ? 'on' : '') +
+                '" data-i="' +
+                cats.indexOf(l) +
+                '">' +
+                esc(l) +
+                '<small>' +
+                count +
+                '</small></button>'
+              )
+            })
+            .join('')
+          return rows ? '<h3>' + title + '</h3>' + rows : ''
+        })
+        .join('')
+      all('#cats button').forEach(
+        (b) =>
+          (b.onclick = () => {
+            cat = cats[+b.dataset.i]
+            menu(false)
+            render()
+          }),
+      )
+    }
+    function main(s) {
+      return s.images.find((i) => i.key === 'main') || s.images[0]
+    }
+    function match(s, l) {
+      return l === '总览' ? [main(s)] : s.images.filter((i) => i.label === l)
+    }
+    function group(s) {
+      const hits = match(s, cat)
+      if (!hits.length && s.group === '基准')
+        return [cat === '二级菜单' ? s.images.find((i) => i.label === '菜单') || main(s) : main(s)]
+      return hits
+    }
+    function openImage(s, img) {
+      current = items.findIndex((t) => t.s === s && t.img === img)
+      $('caption').textContent = s.name + '  /  ' + img.label
+      $('big').src = asset(img.file + '.webp')
+      $('big').alt = $('caption').textContent
+      $('source').hidden = !/^(https?:\/\/|\.\.\/)/.test(img.url)
+      $('source').href = $('source').hidden ? '#' : img.url
+      $('note').textContent =
+        (img.note || s.note) + (img.clipped ? ' · 本页仅保留前段' : '') + '  ·  ' + img.w + ' × ' + img.h
+      $('before').hidden = $('after').hidden = current < 0 || items.length < 2
+      if (!$('zoom').open) $('zoom').showModal()
+      $('photo').scrollTo(0, 0)
+      resizeImage()
+    }
+    function resizeImage() {
+      const el = $('big')
+      el.style.width = large ? 'auto' : 'min(100%, 420px)'
+      el.style.cursor = large ? 'zoom-out' : 'zoom-in'
+      $('actual').textContent = large ? '适配宽度' : '原始像素'
+    }
+    $('actual').onclick = $('big').onclick = () => {
+      large = !large
+      resizeImage()
+    }
+    function slide(n) {
+      if (current < 0) return
+      const t = items[(current + n + items.length) % items.length]
+      openImage(t.s, t.img)
+    }
+    $('before').onclick = () => slide(-1)
+    $('after').onclick = () => slide(1)
+    document.onkeydown = (e) => {
+      if ($('zoom').open && ['ArrowLeft', 'ArrowRight'].includes(e.key)) slide(e.key === 'ArrowLeft' ? -1 : 1)
+    }
+    all('.close').forEach((b) => (b.onclick = () => b.closest('dialog').close()))
+    all('dialog').forEach(
+      (d) =>
+        (d.onclick = (e) => {
+          const r = d.getBoundingClientRect()
+          if (
+            e.target === d &&
+            (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+          )
+            d.close()
+        }),
+    )
+    function choose(set) {
+      $('list').innerHTML = sites
+        .map(
+          (s, i) =>
+            '<label><input type="checkbox" value="' +
+            i +
+            '" ' +
+            (set.includes(s) ? 'checked' : '') +
+            '><img class="thumb" alt="" src="' +
+            asset(main(s).file + '-sm.webp') +
+            '">' +
+            esc(s.name) +
+            '<small>' +
+            esc(s.group) +
+            '</small></label>',
+        )
+        .join('')
+      $('apply').disabled = !set.length
+    }
+    $('list').onchange = () => ($('apply').disabled = !all('#list :checked').length)
+    for (let name of ['全选', '清空', ...new Set(sites.map((s) => s.group).filter((g) => g !== '基准'))]) {
+      let b = document.createElement('button')
+      b.textContent = name
+      b.onclick = () =>
+        choose(
+          name === '清空'
+            ? []
+            : sites.filter((s) => name === '全选' || s.group === name || s.group === '基准'),
+        )
+      $('groups').append(b)
+    }
+    $('openList').onclick = () => {
+      choose(selected)
+      $('choose').showModal()
+    }
+    $('apply').onclick = () => {
+      selected = all('#list :checked').map((i) => sites[+i.value])
+      if (!selected.some((s) => match(s, cat).length)) cat = '总览'
+      $('choose').close()
+      render()
+    }
+    function scale() {
+      if (pz) return
+      const rail = $('rail'),
+        style = getComputedStyle(rail)
+      const room = rail.clientWidth - 2 * parseFloat(style.paddingLeft),
+        gap = parseFloat(style.columnGap),
+        pad = innerWidth > 760 ? 14 : 9
+      const ideal = Math.max(142, Math.min(390, ((rail.clientHeight - 174) * 390) / 844)) + 2 * pad
+      const n = Math.max(2, Math.ceil((room + gap) / (ideal + gap) - 0.02))
+      let size = Math.min(ideal, (room + gap) / n - gap)
+      if (innerWidth < 530) size = (room - gap) / 2
+      const cap = innerWidth > 760 ? (room - gap) / 2 : room
+      size = Math.min(cap, Math.max(130, Math.floor(size * ratio)))
+      rail.style.setProperty('--size', size + 'px')
+      $('percent').textContent = Math.round(((size - 2 * pad) * 100) / 390) + '%'
+      requestAnimationFrame(updatePager)
+    }
+    function updatePager() {
+      const rail = $('rail')
+      $('prev').disabled = rail.scrollLeft < 1
+      $('next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1
+    }
+    $('rail').onscroll = updatePager
+    function drawTable() {
+      $('report').innerHTML =
+        '<table><thead><tr><th>预览</th><th>站点 / 类型</th><th>设计观察</th><th>可借鉴之处</th><th>查看截图</th></tr></thead><tbody>' +
+        selected
+          .map(
+            (s, n) =>
+              `<tr><td><img loading="lazy" src="${asset(main(s).file + '-sm.webp')}" alt="${esc(s.name)}" data-site="${n}"></td><td><b>${esc(s.name)}</b><br><small>${esc(s.group)} · ${s.images.length} 张</small></td><td>${esc(s.note || '—')}</td><td>${esc(s.advice || '—')}</td><td>${s.images.map((i, j) => '<button data-site="' + n + '" data-img="' + j + '">' + esc(i.label) + '</button>').join('')}</td></tr>`,
+          )
+          .join('') +
+        '</tbody></table>'
+      all('#report [data-site]').forEach(
+        (el) =>
+          (el.onclick = () => {
+            let s = selected[+el.dataset.site]
+            openImage(s, el.dataset.img ? s.images[+el.dataset.img] : main(s))
+          }),
+      )
+    }
+    function render() {
+      pz?.destroy()
+      pz = null
+      const board = mode === 'canvas',
+        report = mode === 'report'
+      items = selected.flatMap((s) => (report ? s.images : group(s)).map((img) => ({ s, img })))
+      $('modes').style.setProperty('--index', ['compare', 'canvas', 'report'].indexOf(mode))
+      all('#modes button').forEach((b) => {
+        b.classList.toggle('on', b.dataset.mode === mode)
+        b.setAttribute('aria-pressed', b.dataset.mode === mode)
+      })
+      sidebar(report)
+      $('pager').hidden = report || board
+      $('currentCat').textContent = report ? '站点评审' : cat
+      $('tip').textContent = report
+        ? '点击页面标签查看对应截图。案例站展示制作公司的公开方案。'
+        : data.tips[cat] || '查看各站点的' + cat + '设计'
+      const fallback = report ? null : items.find((t) => t.s.group === '基准' && !match(t.s, cat).length)
+      if (fallback && !data.tips[cat])
+        $('tip').textContent += ' · 基准未采到同类状态，显示' + fallback.img.label + '供参照'
+      $('status').textContent =
+        items.length +
+        ' 张 · ' +
+        new Set(items.map((t) => t.s.id)).size +
+        ' 个站点' +
+        (items.some(({ img }) => img.clipped) ? '     ＊含截取前段' : '')
+      $('hint').textContent = report
+        ? '点击图片放大'
+        : board
+          ? '拖拽平移 · 滚轮缩放 · 双击看原图'
+          : '点击看原图 · 左右箭头换组'
+      $('syncbox').hidden = $('prev').hidden = $('next').hidden = board || report
+      $('tools').hidden = report
+      $('rail').hidden = board || report || !items.length
+      $('plane').hidden = !board || !items.length
+      $('report').hidden = !report
+      $('empty').hidden = !!items.length
+      $('rail').replaceChildren()
+      $('rail').scrollLeft = 0
+      $('plane').innerHTML = '<div id="world"></div>'
+      $('report').replaceChildren()
+      if (report) return drawTable()
+      if (!items.length) return
+      let list = board ? $('world') : $('rail')
+      for (let [n, { s, img }] of items.entries()) {
+        let col = document.createElement('div'),
+          base = s.group === '基准'
+        col.className = 'col' + (base && !board && n === 0 ? ' pin' : '')
+        const pic = `<img draggable="false" alt="${esc(s.name)}" width="${img.w}" height="${img.h}" loading="lazy" src="${asset(img.file + (board ? '-sm.webp' : '.webp'))}" data-full="${img.file}.webp">`
+        col.innerHTML =
+          `<div class="head">${base ? '<span class="tag">基准</span>' : '<small>' + String(sites.indexOf(s) + 1).padStart(2, '0') + '</small>'}<b title="${esc(s.name)}">${esc(s.name)}</b><button aria-label="放大查看"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6 M10 20H4v-6 M20 4l-6 6 M4 20l6-6"/></svg></button></div>` +
+          (board ? pic : '<div class="viewport">' + pic + '</div>') +
+          `<div class="desc"><b>${esc(img.label)}${img.clipped ? '＊' : ''}</b>　${esc(img.note || s.note)}</div>`
+        col.querySelector('button').onclick = () => openImage(s, img)
+        const view = col.querySelector('.viewport')
+        if (view) {
+          view.onclick = () => openImage(s, img)
+          view.onscroll = () => sync(view)
+        } else col.ondblclick = () => openImage(s, img)
+        list.append(col)
+      }
+      if (board) {
+        const fit = Math.max(0.05, Math.min(1, ($('plane').clientWidth - 48) / (items.length * 310 - 30)))
+        pz = Panzoom(list, {
+          minScale: 0.04,
+          maxScale: 4,
+          startScale: fit,
+          origin: '0 0',
+          startX: 18 / fit,
+          startY: 18 / fit,
+          excludeClass: 'head',
+        })
+        list.addEventListener('panzoomchange', (e) => {
+          $('percent').textContent = Math.round(e.detail.scale * 100) + '%'
+          if (e.detail.scale > 0.78)
+            list.querySelectorAll('img').forEach((im) => {
+              if (im.dataset.full) im.src = asset(im.dataset.full)
+            })
+        })
+        $('plane').onwheel = (e) => {
+          e.preventDefault()
+          const old = pz.getScale(),
+            scale = Math.min(4, Math.max(0.04, old * Math.exp(-e.deltaY * 0.0018))),
+            r = $('plane').getBoundingClientRect()
+          pz.zoom(scale, {
+            animate: false,
+            focal: { x: (e.clientX - r.left) * scale, y: (e.clientY - r.top) * scale },
+          })
+        }
+      } else scale()
+    }
+    const pending = new WeakMap()
+    function sync(view) {
+      const setBySync = pending.get(view)
+      pending.delete(view)
+      if (!$('sync').checked || Math.abs(setBySync - view.scrollTop) < 1) return
+      const total = view.scrollHeight - view.clientHeight
+      if (total < 1) return
+      const p = view.scrollTop / total
+      all('.viewport').forEach((v) => {
+        if (v !== view) {
+          v.scrollTop = p * (v.scrollHeight - v.clientHeight)
+          pending.set(v, v.scrollTop)
+        }
+      })
+    }
+    $('sync').onchange = () => {
+      let v = document.querySelector('.viewport')
+      if (v) {
+        pending.delete(v)
+        sync(v)
+      }
+    }
+    all('#modes button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          mode = b.dataset.mode
+          render()
+        }),
+    )
+    for (let k of [-1, 1]) {
+      $(k > 0 ? 'next' : 'prev').onclick = () => moveGroup(k)
+      $(k > 0 ? 'plus' : 'minus').onclick = () => {
+        if (pz) return k > 0 ? pz.zoomIn() : pz.zoomOut()
+        ratio = Math.min(2, Math.max(0.45, ratio * 1.15 ** k))
+        scale()
+      }
+    }
+    function moveGroup(k) {
+      const rail = $('rail'),
+        gap = parseFloat(getComputedStyle(rail).columnGap)
+      const stride = (rail.querySelector('.col')?.offsetWidth || 0) + gap
+      const fixed = rail.querySelector('.pin') && innerWidth > 760 ? 1 : 0
+      const count = Math.max(
+        1,
+        Math.floor(
+          (rail.clientWidth - 2 * parseFloat(getComputedStyle(rail).paddingLeft) + gap + 1) / stride,
+        ) - fixed,
+      )
+      rail.scrollBy({ left: k * stride * count, behavior: 'smooth' })
+    }
+    $('reset').onclick = () => {
+      ratio = 1
+      render()
+    }
+    window.onresize = () => {
+      if (innerWidth > 900 && document.body.classList.contains('showNav')) menu(false)
+      if (mode === 'compare') scale()
+    }
+    render()
+  </script>
+</html>

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "forma",
+    "name": "Forma",
+    "group": "基准",
+    "url": "poster.html#forma",
+    "delay": 250,
+    "settle": 300,
+    "dismiss": ["#decline"],
+    "tasks": [
+      ["main", "首页", [], true],
+      ["menu", "菜单", ["#menu"]],
+      ["sub", "二级菜单", ["summary"]]
+    ]
+  },
+  {
+    "id": "orbit",
+    "name": "Orbit Radio",
+    "group": "音乐",
+    "url": "poster.html#orbit",
+    "delay": 250,
+    "settle": 300,
+    "dismiss": ["#decline"],
+    "tasks": [
+      ["main", "首页", [], true],
+      ["menu", "菜单", ["#menu"]],
+      ["sub", "二级菜单", ["summary"]]
+    ]
+  },
+  {
+    "id": "tide",
+    "name": "Tide Press",
+    "group": "出版",
+    "url": "poster.html#tide",
+    "delay": 250,
+    "settle": 300,
+    "dismiss": ["#decline"],
+    "tasks": [
+      ["main", "首页", [], true],
+      ["menu", "菜单", ["#menu"]],
+      ["sub", "二级菜单", ["summary"]]
+    ]
+  },
+  {
+    "id": "loop",
+    "name": "Loop Festival",
+    "group": "音乐",
+    "url": "poster.html#loop",
+    "delay": 250,
+    "settle": 300,
+    "dismiss": ["#decline"],
+    "tasks": [
+      ["main", "首页", [], true],
+      ["menu", "菜单", ["#menu"]],
+      ["sub", "二级菜单", ["summary"]]
+    ]
+  }
+]

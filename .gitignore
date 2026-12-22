@@ -1,0 +1,16 @@
+node_modules/
+output/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.agents/INTENT.md
+**/images/
+**/share.html
+**/manifest.json
+**/sites.json
+**/review.json
+!examples/**/sites.json
+!examples/**/review.json
